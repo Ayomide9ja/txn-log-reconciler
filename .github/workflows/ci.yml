@@ -1,0 +1,43 @@
+# txn-log-reconciler — by Ayomide Olaniran Timothy (@Ayomide9ja)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest tests/ -q
+      - name: Smoke-test the CLI on the examples
+        run: |
+          PYTHONPATH=src python -m txn_log_reconciler \
+            examples/ledger.csv examples/settlement.json \
+            --out /tmp/report.json --summary /tmp/summary.md || test $? -eq 1
+          cat /tmp/summary.md
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t txn-log-reconciler .
+      - name: Run image against the examples
+        run: |
+          docker run --rm -v "$PWD/examples:/data" txn-log-reconciler \
+            /data/ledger.csv /data/settlement.json || test $? -eq 1
