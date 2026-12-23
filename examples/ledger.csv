@@ -1,0 +1,9 @@
+txn_id,amount,currency,status,value_date,reference,counterparty
+TXN-1001,1500.00,NGN,completed,2026-12-20,INV-501,Adaeze Stores
+TXN-1002,27500.50,NGN,completed,2026-12-20,INV-502,Bello Logistics
+TXN-1003,99.99,USD,completed,2026-12-20,SUB-77,Cloud Vendor Inc
+TXN-1004,4200.00,NGN,pending,2026-12-21,INV-503,Chidi Farms
+TXN-1005,800.00,NGN,completed,2026-12-21,INV-504,Damilola Books
+TXN-1006,12500.00,NGN,completed,2026-12-21,INV-505,Eko Rentals
+TXN-1007,3000.00,NGN,completed,2026-12-22,INV-506,Femi Prints
+TXN-1007,3000.00,NGN,completed,2026-12-22,INV-506,Femi Prints

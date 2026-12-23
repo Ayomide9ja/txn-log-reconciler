@@ -1,0 +1,20 @@
+# txn-log-reconciler — by Ayomide Olaniran Timothy (@Ayomide9ja)
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "txn-log-reconciler"
+version = "1.0.0"
+description = "Reconcile two transaction logs (CSV/JSON/NDJSON) and report every discrepancy"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ayomide Olaniran Timothy" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+txn-reconcile = "txn_log_reconciler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
